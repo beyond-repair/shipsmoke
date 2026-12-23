@@ -33,3 +33,9 @@ Left out on purpose: downloaded copies of Apify's public documentation and OpenA
 - Contact email for everything: atomic.dream.labs@gmail.com.
 - Nothing goes live or is sent until Scrutinizer passes it. Reviews: beyond-repair/adl-operations, governance/REVIEWS.md.
 - Verified revenue across all products: $0.
+
+## Operating state checked Dec 23, 2026, about 2:03 AM ET (read-only)
+- This repository is public on GitHub. The line under the title saying "Private product repository" and the rule "Private repository. Keep it private" are out of date.
+- Live site https://adl-shipsmoke.vercel.app/ returns HTTP 200. The free scan is the public product.
+- The live page no longer holds a Stripe test link. It holds the live payment link, and the page says: "Paid deep scans are being switched on. The free scan works now." Scrutinizer passed the live site at 1:05 AM ET; the paid $4.99 tier is not cleared.
+- How it makes money: the $4.99 deep scan, once the paid tier is turned on. It cannot earn today: the paid tier is off, and paid verification needs the Stripe key on Vercel, which is not there.
