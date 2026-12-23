@@ -39,3 +39,11 @@ Left out on purpose: downloaded copies of Apify's public documentation and OpenA
 - Live site https://adl-shipsmoke.vercel.app/ returns HTTP 200. The free scan is the public product.
 - The live page no longer holds a Stripe test link. It holds the live payment link, and the page says: "Paid deep scans are being switched on. The free scan works now." Scrutinizer passed the live site at 1:05 AM ET; the paid $4.99 tier is not cleared.
 - How it makes money: the $4.99 deep scan, once the paid tier is turned on. It cannot earn today: the paid tier is off, and paid verification needs the Stripe key on Vercel, which is not there.
+
+## Operating state checked Dec 23, 2026, about 3:25 AM ET (read-only)
+- The 2:03 AM ET section above is out of date. The Stripe key is now set on the adl-shipsmoke Vercel project (added about 3:17 AM ET), and the live page now has PAY_ENABLED=true, so the $4.99 paid deep-scan button can appear after a free scan. The "Paid deep scans are being switched on" text is only shown when PAY_ENABLED is false.
+- Live site https://adl-shipsmoke.vercel.app/ returns HTTP 200, and the free scan of https://example.com completed. The footer links OneRealPhoto.
+- Payment checks: /api/scan with a well-formed fake live session id returns paid false ("Could not verify payment with Stripe."). A test-mode session id returns paid false ("Invalid session id."). A real unpaid ShipSmoke checkout returns paid false ("Payment not completed.").
+- After-payment redirect on the live payment link: https://adl-shipsmoke.vercel.app/?session_id={CHECKOUT_SESSION_ID}.
+- No ShipSmoke checkout has been paid, so a paid deep scan has not yet been seen delivered after a real payment.
+- Verified revenue: $0.
