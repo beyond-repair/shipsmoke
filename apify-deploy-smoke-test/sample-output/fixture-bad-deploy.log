@@ -1,0 +1,2 @@
+INFO  http://127.0.0.1:8765: FAIL — 4 pages, 2 links, issues {"high":4,"med":1,"low":0}, new {"high":4,"med":1,"low":0}, fixed 0
+ERROR [Status message]: Smoke test failed: high-severity issues found (failRunOn=newHigh). See dataset and OUTPUT.

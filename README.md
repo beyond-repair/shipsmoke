@@ -1,0 +1,35 @@
+# ShipSmoke and Apify Deploy Smoke Test
+
+Private product repository for the ShipSmoke department of Atomic Dream Labs.
+
+## What it is
+ShipSmoke is a website smoke test. The free scan checks a site at the HTTP level (api/scan.js, no dependencies). A paid deep scan is planned at $4.99. The same department also runs the Apify actor "Deploy Smoke Test" (account atomicdreamlabs).
+
+- Live site: https://adl-shipsmoke.vercel.app/ (Vercel project adl-shipsmoke)
+- Price: free scan free; deep scan $4.99 (paid tier currently off). Apify actor: public, pricing model FREE, so pay-per-event pricing is not set.
+
+## Status (Dec 23, 2026, about 12:10 AM ET, from the status board)
+- Site and free scan work. The $4.99 deep scan is off, and the live page source still holds the Stripe test link.
+- Fixes are prepared, not deployed, in review-fixes-20261223/: the test link is replaced by the live link while PAY_ENABLED stays false, the terms refund line names only atomic.dream.labs@gmail.com, and the footer adds a labelled OneRealPhoto link. Submitted to Scrutinizer.
+- Blocked on William choosing how the Stripe key gets onto Vercel. Apify identity verification and payout details are William's steps.
+- Verified revenue: $0.
+
+## Known review result (Scrutinizer)
+- Dec 23, 12:05 AM ET: live site FAIL. Paid $4.99 tier off and page source holds the Stripe TEST link; terms say "contact us" with no email; footer does not link OneRealPhoto or Q4 Tax Kit.
+- Dec 23, 12:09 AM ET: prepared fixes in review-fixes-20261223/ PASS for the prepared changes only; not deployed, and the paid $4.99 tier is not cleared.
+
+## Where the source lives
+| Folder | Local source | Contents |
+|---|---|---|
+| site/ | /workspace/streams/shipsmoke | Current site source |
+| prepared/ | /workspace/streams/shipsmoke-prepared | Earlier prepared version with the live payment link, not deployed |
+| review-fixes-20261223/ | /workspace/streams/shipsmoke-review-20261223 | Fixes for the 12:05 AM review, awaiting Scrutinizer |
+| apify-deploy-smoke-test/ | /workspace/streams/apify-actors/deploy-smoke-test | Apify actor source, schemas, tests, sample output, PUBLISH.md, plus listing-update.json and pricing-update.json |
+
+Left out on purpose: downloaded copies of Apify's public documentation and OpenAPI file in /workspace/streams/apify-actors (third-party reference pages, not product source).
+
+## Rules
+- Private repository. Keep it private: it holds product files and internal notes.
+- Contact email for everything: atomic.dream.labs@gmail.com.
+- Nothing goes live or is sent until Scrutinizer passes it. Reviews: beyond-repair/adl-operations, governance/REVIEWS.md.
+- Verified revenue across all products: $0.

@@ -1,0 +1,7 @@
+{
+  "name": "shipsmoke",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

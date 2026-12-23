@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Deploy Smoke Test output",
+  "description": "Issues found on the scanned site(s) in the default dataset, plus a per-site summary with verdict and regression diff in the OUTPUT record of the default key-value store.",
+  "properties": {
+    "issues": {
+      "type": "string",
+      "title": "Issues",
+      "description": "One row per issue found (broken links, 404 pages, missing assets, noindex, staging canonicals, SEO problems), marked new or existing compared with the previous run, plus 'fixed:' rows for issues that disappeared.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Summary",
+      "description": "Per-site summary: verdict (PASS/WARN/FAIL), pages scanned, links verified, issue counts by severity, new and fixed issue counts, and the slowest pages.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "deploy-smoke-test",
+  "title": "Deploy Smoke Test & Broken Link Regression Diff",
+  "description": "Crawl your site after every deploy and get only what NEW broke: broken links, 404 pages, missing JS/CSS/images, accidental noindex, staging canonicals, robots.txt blocking, SEO basics. Compares with the previous run and lists what got fixed.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile"
+}

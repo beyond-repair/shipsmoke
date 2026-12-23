@@ -1,0 +1,146 @@
+{
+  "title": "Deploy Smoke Test input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Site URLs",
+      "type": "array",
+      "editor": "requestListSources",
+      "description": "Home page (or any start page) of each site to check. Only scan sites you own or are authorized to test.",
+      "prefill": [
+        {
+          "url": "https://crawlee.dev"
+        }
+      ]
+    },
+    "maxPagesPerSite": {
+      "title": "Max pages per site",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 50,
+      "description": "Same-origin HTML pages to crawl per site."
+    },
+    "maxLinkChecksPerSite": {
+      "title": "Max link/asset checks per site",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 300,
+      "description": "Links, scripts, stylesheets and images (that were not crawled as pages) to verify with HEAD/GET. Assets are checked first."
+    },
+    "checkExternalLinks": {
+      "title": "Check external links",
+      "type": "boolean",
+      "default": true,
+      "description": "Also verify links to other domains (one HEAD request each; 401/403/429 are reported as low severity because they are usually bot protection)."
+    },
+    "compareWithPreviousRun": {
+      "title": "Compare with previous run",
+      "type": "boolean",
+      "default": true,
+      "description": "Store a baseline per site in a named key-value store and mark each issue as new or existing; list fixed issues."
+    },
+    "outputOnlyNewIssues": {
+      "title": "Output only new issues",
+      "type": "boolean",
+      "default": false,
+      "description": "When comparing, push only issues that were not present last run (plus fixed ones). First run outputs everything."
+    },
+    "includeFixedIssues": {
+      "title": "Include fixed issues",
+      "type": "boolean",
+      "default": true,
+      "description": "Push 'fixed:' rows for issues that disappeared since the previous run."
+    },
+    "failRunOn": {
+      "title": "Fail the run when",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "never",
+        "newHigh",
+        "anyHigh"
+      ],
+      "enumTitles": [
+        "Never (always succeed)",
+        "New high-severity issues appear",
+        "Any high-severity issue exists"
+      ],
+      "default": "never",
+      "description": "Make the run status FAILED so CI pipelines, webhooks or Apify alerts can react."
+    },
+    "minSeverity": {
+      "title": "Minimum severity to output",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "low",
+        "med",
+        "high"
+      ],
+      "default": "low",
+      "description": "Filter dataset rows by severity."
+    },
+    "seoChecks": {
+      "title": "SEO / meta checks",
+      "type": "boolean",
+      "default": true,
+      "description": "Title, meta description, viewport, og:image, lang, h1, alt text, off-host canonical."
+    },
+    "respectRobotsTxt": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "default": true,
+      "description": "Skip pages your robots.txt disallows (for the bot's own user agent DeploySmokeTestBot or *). Turn off only for your own site."
+    },
+    "slowPageMs": {
+      "title": "Slow page threshold (ms)",
+      "type": "integer",
+      "minimum": 500,
+      "default": 3000,
+      "description": "Pages whose HTML response takes longer are flagged."
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 5,
+      "description": "Parallel requests per site. Keep low for small servers."
+    },
+    "requestTimeoutSecs": {
+      "title": "Request timeout (s)",
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 60,
+      "default": 15,
+      "description": "Per request, including redirects."
+    },
+    "maxSecondsPerSite": {
+      "title": "Max crawl time per site (s)",
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 3000,
+      "default": 300,
+      "description": "Crawl phase time cap per site."
+    },
+    "baselineLabel": {
+      "title": "Baseline label",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional. Use different labels to keep separate baselines for the same site (e.g. 'staging' vs 'prod')."
+    },
+    "baselineStoreName": {
+      "title": "Baseline store name",
+      "type": "string",
+      "editor": "textfield",
+      "default": "deploy-smoke-test-baselines",
+      "description": "Named key-value store that holds baselines in your account."
+    }
+  },
+  "required": [
+    "startUrls"
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "sites": [
+    {
+      "site": "https://crawlee.dev",
+      "startUrl": "https://crawlee.dev/",
+      "scannedAt": "2026-12-12T09:09:21.689Z",
+      "verdict": "WARN",
+      "pagesScanned": 100,
+      "linksVerified": 400,
+      "pagesSkippedByRobotsTxt": 0,
+      "issues": {
+        "high": 0,
+        "med": 2,
+        "low": 5
+      },
+      "comparedWithPreviousRun": true,
+      "previousRunAt": "2026-12-12T09:09:12.445Z",
+      "newIssues": {
+        "high": 0,
+        "med": 0,
+        "low": 0
+      },
+      "fixedIssues": 0,
+      "slowestPages": [
+        {
+          "url": "https://crawlee.dev/js/docs/examples",
+          "ms": 41,
+          "status": 200
+        },
+        {
+          "url": "https://crawlee.dev/python",
+          "ms": 40,
+          "status": 200
+        },
+        {
+          "url": "https://crawlee.dev/blog",
+          "ms": 33,
+          "status": 200
+        },
+        {
+          "url": "https://crawlee.dev/js/docs/guides",
+          "ms": 32,
+          "status": 200
+        },
+        {
+          "url": "https://crawlee.dev/js",
+          "ms": 15,
+          "status": 200
+        }
+      ],
+      "stoppedEarlyByCostLimit": false
+    },
+    {
+      "site": "https://adl-shipsmoke.vercel.app",
+      "startUrl": "https://adl-shipsmoke.vercel.app/",
+      "scannedAt": "2026-12-12T09:09:21.864Z",
+      "verdict": "FAIL",
+      "pagesScanned": 3,
+      "linksVerified": 3,
+      "pagesSkippedByRobotsTxt": 0,
+      "issues": {
+        "high": 1,
+        "med": 0,
+        "low": 0
+      },
+      "comparedWithPreviousRun": true,
+      "previousRunAt": "2026-12-12T09:09:12.633Z",
+      "newIssues": {
+        "high": 0,
+        "med": 0,
+        "low": 0
+      },
+      "fixedIssues": 0,
+      "slowestPages": [
+        {
+          "url": "https://adl-shipsmoke.vercel.app/",
+          "ms": 37,
+          "status": 200
+        },
+        {
+          "url": "https://adl-shipsmoke.vercel.app/terms.html",
+          "ms": 20,
+          "status": 200
+        },
+        {
+          "url": "https://adl-shipsmoke.vercel.app/bot.html",
+          "ms": 17,
+          "status": 200
+        }
+      ],
+      "stoppedEarlyByCostLimit": false
+    }
+  ]
+}

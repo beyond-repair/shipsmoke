@@ -1,0 +1,45 @@
+{
+  "site": "http://127.0.0.1:8765",
+  "startUrl": "http://127.0.0.1:8765/",
+  "scannedAt": "2026-12-12T09:11:35.935Z",
+  "verdict": "FAIL",
+  "pagesScanned": 4,
+  "linksVerified": 2,
+  "pagesSkippedByRobotsTxt": 0,
+  "issues": {
+    "high": 4,
+    "med": 1,
+    "low": 0
+  },
+  "comparedWithPreviousRun": true,
+  "previousRunAt": "2026-12-12T09:11:32.249Z",
+  "newIssues": {
+    "high": 4,
+    "med": 1,
+    "low": 0
+  },
+  "fixedIssues": 0,
+  "slowestPages": [
+    {
+      "url": "http://127.0.0.1:8765/",
+      "ms": 6,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/docs",
+      "ms": 3,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/pricing",
+      "ms": 2,
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8765/sign-up",
+      "ms": 1,
+      "status": 404
+    }
+  ],
+  "stoppedEarlyByCostLimit": false
+}

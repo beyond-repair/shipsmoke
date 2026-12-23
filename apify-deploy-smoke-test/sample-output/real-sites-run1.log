@@ -1,0 +1,2 @@
+INFO  https://crawlee.dev: WARN — 100 pages, 400 links, issues {"high":0,"med":2,"low":5} (first run: baseline saved)
+INFO  https://adl-shipsmoke.vercel.app: FAIL — 3 pages, 3 links, issues {"high":1,"med":0,"low":0} (first run: baseline saved)

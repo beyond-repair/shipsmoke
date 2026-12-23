@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShipSmoke: free post-deploy smoke test for your website</title>
+<meta name="description" content="Paste a URL. ShipSmoke crawls your site and lists broken links, missing assets, dead buttons, soft 404s, missing meta tags and header gaps in under a minute. Free.">
+<link rel="canonical" href="https://adl-shipsmoke.vercel.app/"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="ShipSmoke: did your deploy break anything?"><meta property="og:description" content="Free smoke test: broken links, missing assets, dead buttons, soft 404s. Results in under a minute."><meta property="og:image" content="https://adl-shipsmoke.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--tx:#e6edf3;--mut:#8b949e;--acc:#ff7a45;--hi:#f85149;--md:#d29922;--lo:#58a6ff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+main{max-width:860px;margin:0 auto;padding:32px 18px 60px}h1{font-size:2.1rem;margin:.2em 0}h1 span{color:var(--acc)}
+p.sub{color:var(--mut);margin-top:0}form{display:flex;gap:8px;margin:22px 0}input{flex:1;padding:14px;border-radius:10px;border:1px solid var(--line);background:#0b0f14;color:var(--tx);font-size:1rem}
+button,.btn{padding:14px 20px;border:0;border-radius:10px;background:var(--acc);color:#111;font-weight:700;cursor:pointer;font-size:1rem;text-decoration:none;display:inline-block}
+button:disabled{opacity:.6;cursor:wait}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0}
+.score{font-size:2.6rem;font-weight:800}.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;font-weight:700;margin-right:6px;color:#111}
+.high{background:var(--hi)}.med{background:var(--md)}.low{background:var(--lo)}ul.iss{list-style:none;padding:0;margin:0}ul.iss li{padding:9px 0;border-bottom:1px solid var(--line);word-break:break-word}
+small,.mut{color:var(--mut)}a{color:var(--lo)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}footer{margin-top:40px;color:var(--mut);font-size:.88rem}
+</style></head><body><main>
+<h1>Did your last deploy <span>break anything?</span></h1>
+<p class="sub">Paste your URL. ShipSmoke crawls your site the way a first-time visitor would and lists what is broken: dead links, missing scripts and images, buttons that go nowhere, soft 404s, missing titles and preview images. Free, no sign-up.</p>
+<form id="f"><input id="u" placeholder="yourapp.com" autocomplete="url" required aria-label="Website URL"><button id="go">Run smoke test</button></form>
+<div id="out"></div>
+<div class="grid">
+<div class="card"><b>Free scan</b><br><small>Up to 10 pages and 60 links/assets checked. Top 25 issues shown.</small></div>
+<div class="card"><b>Deep scan: $4.99</b><br><small>Up to 150 pages and 400 links/assets, every issue, unlimited re-scans of that one site for 72 hours. Re-run after each deploy.</small><div id="paybox" style="margin-top:10px"></div></div>
+<div class="card"><b>What it checks</b><br><small>HTTP status of every page, link, script, stylesheet, image and form target. Titles, descriptions, viewport, og:image, alt text, lang. robots.txt, sitemap, favicon, soft 404s, mixed content, slow pages, basic security headers.</small></div>
+</div>
+<div class="card"><b>What it does not do</b><br><small>It does not run your JavaScript or click buttons in a real browser, so client-side errors and broken click handlers are not detected. Links marked <code>href="#"</code> are flagged so you can check them by hand. Only public pages are crawled; it never logs in.</small></div>
+<footer>Choosing hosting, monitoring or dev tools? See <a href="https://adl-stackpicks.vercel.app/">StackPicks</a>. Picking an email tool for launch announcements? See <a href="https://adl-emailpicks.vercel.app/">EmailPicks</a>.<br>
+ShipSmoke is operated by Atomic Dream Labs (Texas). <a href="/terms.html">Terms &amp; privacy</a> · <a href="/bot.html">About the crawler</a></footer>
+</main>
+<script>
+const PAY_ENABLED=false; // flips to true only once Stripe live mode and server-side verification are configured
+const PAY_URL="https://buy.stripe.com/cNi6oG35e80reB6bOY8IU00"; // LIVE link plink_1Uln4BCzHqSTSNMvGEzj8QEK (prepared Dec 12 2026; stays hidden until PAY_ENABLED=true)
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function host(u){try{return new URL(/^https?:/i.test(u)?u:'https://'+u).hostname}catch{return ''}}
+function paybox(u){const h=host(u);if(!PAY_ENABLED){$('#paybox').innerHTML='<small>Paid deep scans are being switched on. The free scan works now.</small>';return}
+ if(!h){$('#paybox').innerHTML='<small>Run a free scan first.</small>';return}
+ $('#paybox').innerHTML='<a class="btn" href="'+PAY_URL+'?client_reference_id='+encodeURIComponent(h.replace(/[^a-zA-Z0-9]/g,'_'))+'">Deep scan '+esc(h)+'</a>'}
+async function scan(u,sid){$('#go').disabled=true;$('#out').innerHTML='<div class="card">Crawling '+esc(u)+'… this takes 15–60 seconds.</div>';
+ try{const r=await fetch('/api/scan?url='+encodeURIComponent(u)+(sid?'&session_id='+encodeURIComponent(sid):''));const d=await r.json();
+ if(d.error){$('#out').innerHTML='<div class="card">'+esc(d.error)+'</div>';return}
+ let h='<div class="card"><div class="score">'+d.score+'/100</div><small>'+esc(d.site)+' · '+d.pagesCrawled+' pages crawled · '+d.linksChecked+' links/assets checked'+(d.paid?' · deep scan':'')+'</small><br>'+
+ '<span class="pill high">'+d.counts.high+' high</span><span class="pill med">'+d.counts.med+' medium</span><span class="pill low">'+d.counts.low+' low</span>'+(d.paidNote?'<p class="mut">'+esc(d.paidNote)+'</p>':'')+'</div>';
+ h+='<div class="card"><ul class="iss">'+(d.issues.length?d.issues.map(i=>'<li><span class="pill '+i.sev+'">'+i.sev+'</span>'+esc(i.msg)+' <small>on '+esc(i.page)+'</small></li>').join(''):'<li>No issues found in the pages crawled.</li>')+'</ul>'+
+ (d.hiddenIssues?'<p class="mut">'+d.hiddenIssues+' more issue(s) found. A deep scan shows all of them.</p>':'')+(d.moreToCrawl&&!d.paid?'<p class="mut">More pages were found than the free scan covers.</p>':'')+'<p><small>'+esc(d.notChecked)+'</small></p></div>';
+ $('#out').innerHTML=h;paybox(u);localStorage.setItem('ss_url',u)}catch(e){$('#out').innerHTML='<div class="card">Scan failed. Try again.</div>'}finally{$('#go').disabled=false}}
+$('#f').addEventListener('submit',e=>{e.preventDefault();scan($('#u').value.trim())});
+paybox('');const sp=new URLSearchParams(location.search);
+if(sp.get('session_id')){const u=localStorage.getItem('ss_url')||'';if(u){$('#u').value=u;scan(u,sp.get('session_id'))}}
+else if(sp.get('url')){$('#u').value=sp.get('url');scan(sp.get('url'))}
+</script></body></html>

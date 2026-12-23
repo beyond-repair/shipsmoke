@@ -1,0 +1,196 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "site": {
+        "type": "string",
+        "title": "Site",
+        "description": "Origin of the scanned site.",
+        "example": "https://example.com"
+      },
+      "scannedAt": {
+        "type": "string",
+        "title": "Scanned at",
+        "description": "ISO 8601 time of this scan.",
+        "example": "2026-12-12T09:16:45.262Z"
+      },
+      "severity": {
+        "type": "string",
+        "title": "Severity",
+        "description": "Issue severity: high, med or low.",
+        "enum": [
+          "high",
+          "med",
+          "low"
+        ],
+        "example": "low"
+      },
+      "type": {
+        "type": "string",
+        "title": "Issue type",
+        "description": "Machine-readable issue type, e.g. broken_external_link, page_http_error, broken_asset, noindex, canonical_other_host, missing_h1. Rows for issues fixed since the previous run use the prefix 'fixed:'.",
+        "example": "missing_h1"
+      },
+      "isNew": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "New since previous run",
+        "description": "true if the issue was not present in the previous run's baseline, false if it was. null on the first run, or when the page was not scanned in the previous run.",
+        "example": true
+      },
+      "firstSeenAt": {
+        "type": "string",
+        "title": "First seen",
+        "description": "ISO 8601 time when this issue was first detected.",
+        "example": "2026-12-12T09:16:45.262Z"
+      },
+      "page": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Found on page",
+        "description": "URL of the page where the issue was found.",
+        "example": "https://example.com/blog"
+      },
+      "target": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Target URL",
+        "description": "Linked or referenced URL the issue is about (broken link, asset or canonical target). null when not applicable.",
+        "example": "https://example.com/missing"
+      },
+      "status": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "HTTP status",
+        "description": "HTTP status code returned by the target, when applicable.",
+        "example": 404
+      },
+      "linkKind": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Link kind",
+        "description": "Kind of reference: link, image, script, stylesheet, etc. null when not applicable.",
+        "example": "link"
+      },
+      "count": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "title": "Count",
+        "description": "Number of occurrences or a measured size, for issue types that report one. null otherwise.",
+        "example": null
+      },
+      "message": {
+        "type": "string",
+        "title": "Message",
+        "description": "Human-readable description of the issue.",
+        "example": "No <h1> heading."
+      },
+      "fingerprint": {
+        "type": "string",
+        "title": "Fingerprint",
+        "description": "Stable hash identifying the issue across runs, used for the regression diff.",
+        "example": "525d116c65121574"
+      }
+    },
+    "required": [
+      "site",
+      "scannedAt",
+      "severity",
+      "type",
+      "message",
+      "fingerprint"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Issues",
+      "transformation": {
+        "fields": [
+          "severity",
+          "isNew",
+          "type",
+          "message",
+          "page",
+          "target",
+          "status",
+          "linkKind",
+          "count",
+          "site",
+          "scannedAt",
+          "firstSeenAt",
+          "fingerprint"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "severity": {
+            "label": "Severity",
+            "format": "text"
+          },
+          "isNew": {
+            "label": "New?",
+            "format": "boolean"
+          },
+          "type": {
+            "label": "Type",
+            "format": "text"
+          },
+          "message": {
+            "label": "Message",
+            "format": "text"
+          },
+          "page": {
+            "label": "Found on page",
+            "format": "link"
+          },
+          "target": {
+            "label": "Target URL",
+            "format": "link"
+          },
+          "status": {
+            "label": "HTTP",
+            "format": "number"
+          },
+          "linkKind": {
+            "label": "Kind",
+            "format": "text"
+          },
+          "count": {
+            "label": "Count",
+            "format": "number"
+          },
+          "site": {
+            "label": "Site",
+            "format": "text"
+          },
+          "scannedAt": {
+            "label": "Scanned at",
+            "format": "date"
+          },
+          "firstSeenAt": {
+            "label": "First seen",
+            "format": "date"
+          },
+          "fingerprint": {
+            "label": "Fingerprint",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}
